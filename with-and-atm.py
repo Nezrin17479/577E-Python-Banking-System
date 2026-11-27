@@ -71,3 +71,16 @@ def withdraw(username, with_amount):
     print(f'Cash paid out: {with_amount:.2f} AZN')
 
     return 'Withdrawal successful.'
+
+
+def atm(operation, amount):
+    if amount <=0:
+        return 'Wrong amount of money'
+    if opertaion == 'add':
+        data['atm_cash'] += amount
+    elif operation == 'substract' and amount >= data['atm_cash']:
+        data['atm_cash'] -= amount
+    elif operation == 'substract' and amount < data['atm_cash']:
+        return "That much money doesn't appear to be in ATM"
+    else:
+        return 'Wrong operation'
