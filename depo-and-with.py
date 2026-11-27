@@ -4,7 +4,9 @@ from datetime import datetime as dt
 
 data = load_data()
 max_depo=2000.0
-# print(data['users']['user01']['password'])
+max_with=1000.0
+commission_free_with_amount=500.0
+
 
 def balance(username):
     info=data['users'][username]
@@ -15,6 +17,9 @@ def balance(username):
 
 
 def deposit(username, depo_amount):
+    if info['card_status'] == 'blocked':
+        return 'Card has been blocked.'
+
     info=data['users'][username]
     depo_today=info['deposited_today']
     time_check=dt.now().strftime('%X')
@@ -27,7 +32,8 @@ def deposit(username, depo_amount):
     if info['last_reset_date'] != time_check:
         data['users'][username]['last_reset_date']=time_check
         data['users'][username]['deposited_today']=0.0
-
+    
+    
     if depo_amount < 0:
         return 'Deposit amount must be positive'
 
@@ -41,3 +47,7 @@ def deposit(username, depo_amount):
         data['users'][username]['balance'] += depo_amount
     
     return 
+
+
+
+
